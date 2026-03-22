@@ -1,0 +1,61 @@
+package com.exercicios.exercicio10.entity;
+
+import jakarta.persistence.*;
+
+import java.math.BigDecimal;
+import java.time.LocalDate;
+
+@Entity
+@Table(name = "tb_tarefa")
+public class Tarefa {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+    @Column(name = "descricao_tarefa")
+    private String descricao;
+    @Column(name = "data_vencimento")
+    private LocalDate dataVencimento;
+    private Boolean concluida;
+
+    public Tarefa(Long id, String descricao, LocalDate dataVencimento, Boolean concluida) {
+        this.id = id;
+        this.descricao = descricao;
+        this.dataVencimento = dataVencimento;
+        this.concluida = concluida;
+    }
+
+    public Tarefa() {
+    }
+
+    public Long getId() {
+        return id;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
+    }
+
+    public String getDescricao() {
+        return descricao;
+    }
+
+    public void setDescricao(String descricao) {
+        this.descricao = descricao;
+    }
+
+    public LocalDate getDataVencimento() {
+        return dataVencimento;
+    }
+
+    public void setDataVencimento(LocalDate dataVencimento) {
+        this.dataVencimento = dataVencimento;
+    }
+
+    public Boolean getConcluida() {
+        return concluida;
+    }
+
+    public void setConcluida(Boolean concluida) {
+        this.concluida = concluida;
+    }
+}
